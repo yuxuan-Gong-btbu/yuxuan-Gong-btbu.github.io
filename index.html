@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuxuan Gong · 个人主页</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #494e52;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    header {
+      border-bottom: 1px solid #eee;
+      padding: 22px 24px;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: auto;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 70px;
+    }
+
+    .avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #f1f5f7;
+      border: 1px solid #e5eaed;
+      color: #677681;
+      font-size: 48px;
+      font-weight: 600;
+    }
+
+    aside h2 { margin-bottom: 8px; }
+    aside p { margin: 8px 0; }
+    .muted { color: #7b858c; font-size: 15px; }
+    .links { margin-top: 24px; }
+    .links a { display: block; margin: 8px 0; }
+
+    a { color: #329ab8; text-underline-offset: 4px; }
+    a:hover { color: #206b82; }
+
+    h1 { margin: 0 0 24px; font-size: 34px; }
+    h2 { font-size: 24px; line-height: 1.5; }
+    section { margin-bottom: 44px; }
+
+    article h2 {
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    li { margin-bottom: 12px; }
+    ul { padding-left: 24px; }
+
+    .project { margin-bottom: 24px; }
+    .project h3 { margin-bottom: 6px; font-size: 19px; }
+    .project p { margin-top: 0; }
+
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+      border-top: 1px solid #eee;
+      color: #7b858c;
+      font-size: 14px;
+    }
+
+    @media (max-width: 720px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin: 32px auto;
+      }
+      .avatar { width: 130px; height: 130px; font-size: 36px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">Yuxuan Gong · 个人主页</div>
+  </header>
+
+  <main>
+    <aside>
+      <!-- 以后可以把这个圆形占位替换成个人照片 -->
+      <div class="avatar" aria-label="姓名首字母">YG</div>
+
+      <h2>Yuxuan Gong</h2>
+      <p>欢迎来到我的个人主页。</p>
+
+      <!-- 在这里填写你的学校、专业和年级 -->
+      <p class="muted">学校 · 专业 · 年级（待填写）</p>
+
+      <nav class="links" aria-label="个人链接">
+        <a href="https://github.com/yuxuan-Gong-btbu">GitHub</a>
+        <a href="#projects">项目经历</a>
+        <a href="#contact">联系方式</a>
+      </nav>
+    </aside>
+
+    <article>
+      <section>
+        <h1>关于我 / About me</h1>
+
+        <!-- 把下面的介绍换成你自己的内容 -->
+        <p>
+          你好，我是 <strong>Yuxuan Gong</strong>。
+          这里记录我的学习经历、项目实践与个人成长。
+        </p>
+        <p>
+          我目前关注的方向是：<strong>待填写</strong>。
+          我希望通过持续学习和实践，积累解决实际问题的能力。
+        </p>
+      </section>
+
+      <section>
+        <h2>兴趣方向 / Interests</h2>
+        <ul>
+          <li><strong>方向一：</strong>填写你感兴趣的领域。</li>
+          <li><strong>方向二：</strong>填写你正在学习的知识或技能。</li>
+          <li><strong>方向三：</strong>填写你未来希望探索的问题。</li>
+        </ul>
+      </section>
+
+      <section id="projects">
+        <h2>项目经历 / Projects</h2>
+
+        <div class="project">
+          <h3>
+            <a href="https://github.com/yuxuan-Gong-btbu/Information-Visualization-Projects">
+              Information Visualization Projects
+            </a>
+          </h3>
+          <p>待补充：项目背景、你负责的工作，以及最终成果。</p>
+        </div>
+
+        <div class="project">
+          <h3>
+            <a href="https://github.com/yuxuan-Gong-btbu/cloud-lab_01">
+              Cloud Computing Lab
+            </a>
+          </h3>
+          <p>待补充：实验内容、使用的技术，以及你的收获。</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>竞赛与荣誉 / Awards</h2>
+        <p>待补充：竞赛名称、获奖情况与时间。</p>
+      </section>
+
+      <section id="contact">
+        <h2>联系我 / Contact</h2>
+        <!-- 将下方占位文字替换成你愿意公开的邮箱 -->
+        <p>邮箱：待填写</p>
+        <p>
+          GitHub：
+          <a href="https://github.com/yuxuan-Gong-btbu">
+            yuxuan-Gong-btbu
+          </a>
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer>© Yuxuan Gong</footer>
+
+</body>
+</html>
