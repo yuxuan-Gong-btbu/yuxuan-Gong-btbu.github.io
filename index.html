@@ -7,23 +7,22 @@
   <title>龚昱萱 Yuxuan Gong · 个人主页</title>
   <meta
     name="description"
-    content="龚昱萱的个人主页：北京工商大学计算机科学与技术硕士研究生，关注端侧智能体、大模型应用与机器学习。"
+    content="龚昱萱的个人主页。北京工商大学计算机科学与技术硕士研究生，黄雅婷老师课题组成员，关注智能体应用与机器学习科研实践。"
   >
+  <meta name="theme-color" content="#ffffff">
 
   <style>
     :root {
       --text: #454b50;
       --heading: #30383e;
-      --muted: #68747d;
+      --muted: #66747d;
       --link: #167d9b;
-      --line: #e6eaed;
-      --soft: #f3f6f8;
-      --background: #ffffff;
+      --line: #e4e9ed;
+      --soft: #f3f7f9;
+      --background: #fff;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -35,17 +34,13 @@
       background: var(--background);
       color: var(--text);
       font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        "PingFang SC",
-        "Hiragino Sans GB",
-        "Microsoft YaHei",
-        sans-serif;
+        -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", sans-serif;
       font-size: 1rem;
       line-height: 1.9;
-      -webkit-font-smoothing: antialiased;
       overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -54,9 +49,7 @@
       text-underline-offset: 4px;
     }
 
-    a:hover {
-      color: #105a70;
-    }
+    a:hover { color: #105a70; }
 
     a:focus-visible {
       outline: 2px solid var(--link);
@@ -64,9 +57,7 @@
       border-radius: 2px;
     }
 
-    h1,
-    h2,
-    h3 {
+    h1, h2, h3 {
       color: var(--heading);
       line-height: 1.5;
     }
@@ -78,7 +69,7 @@
     }
 
     h2 {
-      margin: 0 0 22px;
+      margin: 0 0 24px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
       font-size: 1.5rem;
@@ -86,21 +77,23 @@
 
     h3 {
       margin: 0 0 8px;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
     }
 
-    p {
-      margin: 0 0 16px;
-    }
+    p { margin: 0 0 16px; }
 
     ul {
-      margin: 12px 0 0;
+      margin: 12px 0 16px;
       padding-left: 22px;
     }
 
-    li {
-      margin-bottom: 10px;
-    }
+    li { margin-bottom: 10px; }
+
+    section { margin-bottom: 48px; }
+
+    section:last-child { margin-bottom: 0; }
+
+    img { max-width: 100%; }
 
     .site-header {
       padding: 22px 28px;
@@ -108,8 +101,8 @@
     }
 
     .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
+      max-width: 1140px;
+      margin: auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -127,7 +120,7 @@
     .site-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px 22px;
+      gap: 10px 22px;
     }
 
     .site-nav a {
@@ -136,12 +129,10 @@
       text-decoration: none;
     }
 
-    .site-nav a:hover {
-      color: var(--link);
-    }
+    .site-nav a:hover { color: var(--link); }
 
     .layout {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 54px auto 70px;
       padding: 0 28px;
       display: grid;
@@ -155,10 +146,12 @@
       top: 28px;
     }
 
-    .avatar {
+    .avatar-frame {
+      position: relative;
       width: 180px;
       height: 180px;
       margin-bottom: 24px;
+      overflow: hidden;
       border: 1px solid #dfe6eb;
       border-radius: 50%;
       background: var(--soft);
@@ -167,11 +160,23 @@
       place-items: center;
       font-size: 3rem;
       font-weight: 700;
-      object-fit: cover;
     }
+
+    .avatar-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+    }
+
+    img[hidden] { display: none; }
 
     .profile-name {
       margin: 0;
+      padding: 0;
+      border: 0;
       font-size: 1.6rem;
     }
 
@@ -182,7 +187,7 @@
     }
 
     .profile-info {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       font-size: 0.95rem;
     }
 
@@ -200,103 +205,159 @@
 
     .profile-links a {
       width: fit-content;
-    }
-
-    .profile-email {
       overflow-wrap: anywhere;
-      font-size: 0.9rem;
     }
 
-    section {
-      margin-bottom: 46px;
-    }
-
-    section:last-child {
-      margin-bottom: 0;
-    }
+    .profile-email { font-size: 0.9rem; }
 
     .intro {
       font-size: 1.06rem;
       line-height: 2;
     }
 
-    .interest-list strong {
-      color: var(--heading);
+    .meta,
+    .tech,
+    .source-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.8;
     }
 
+    .meta { margin-bottom: 12px; }
+
+    .mentor-card {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fafcfd;
+    }
+
+    .mentor-figure { margin: 0; }
+
+    .mentor-photo {
+      position: relative;
+      width: 132px;
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border-radius: 5px;
+      background: #eaf0f3;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mentor-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .mentor-figure figcaption {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.875rem;
+    }
+
+    .mentor-card h3 { font-size: 1.3rem; }
+
+    .mentor-card p:last-child { margin-bottom: 0; }
+
+    .mentor-links,
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 16px;
+    }
+
+    .team-connection {
+      margin-top: 20px;
+      padding-left: 18px;
+      border-left: 3px solid #b6d5df;
+    }
+
+    .team-connection p:last-child { margin-bottom: 0; }
+
     .project {
-      margin: 0 0 30px;
+      margin-bottom: 30px;
       padding-bottom: 28px;
       border-bottom: 1px solid var(--line);
     }
 
-    .project:last-of-type {
-      margin-bottom: 18px;
+    .project:last-child {
+      margin-bottom: 0;
       padding-bottom: 0;
       border-bottom: 0;
     }
 
-    .meta {
+    .project p { margin-bottom: 12px; }
+
+    .project-featured {
+      padding: 24px;
+      border: 1px solid #d4e4eb;
+      border-radius: 8px;
+      background: #f8fbfc;
+    }
+
+    .project-featured h3 { font-size: 1.25rem; }
+
+    .project-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .repo-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .repo-card h3 {
+      font-size: 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .repo-card p {
       margin-bottom: 12px;
       color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.7;
+      font-size: 0.95rem;
     }
 
-    .project p {
-      margin-bottom: 10px;
-    }
+    .repo-card p:last-child { margin-bottom: 0; }
 
-    .tech {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    .education-item { margin-bottom: 26px; }
 
-    .more-projects {
-      margin-top: 26px;
-      padding: 16px 20px;
-      border-left: 3px solid #b8d7e1;
-      background: #f7fafb;
-    }
+    .education-item:last-child { margin-bottom: 0; }
 
-    .more-projects p {
-      margin-bottom: 6px;
-    }
+    .education-item p { margin-bottom: 8px; }
 
-    .more-projects ul {
-      margin-top: 4px;
-    }
-
-    .education-item {
-      margin-bottom: 26px;
-    }
-
-    .education-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .education-item p {
-      margin-bottom: 7px;
-    }
-
-    .skills-list li {
-      margin-bottom: 14px;
-    }
+    .skills-list li { margin-bottom: 14px; }
 
     .contact-box {
-      padding: 20px 24px;
+      padding: 22px 24px;
       border: 1px solid var(--line);
       border-radius: 6px;
       background: #fafcfd;
     }
 
-    .contact-box p:last-child {
-      margin-bottom: 0;
-    }
+    .contact-box p:last-child { margin-bottom: 0; }
 
-    .contact-box a {
-      overflow-wrap: anywhere;
-    }
+    .contact-box a { overflow-wrap: anywhere; }
 
     .site-footer {
       padding: 22px 28px;
@@ -306,39 +367,41 @@
     }
 
     .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
+      max-width: 1140px;
+      margin: auto;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px 24px;
     }
 
-    .footer-inner p {
-      margin: 0;
-    }
+    .footer-inner p { margin: 0; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .layout {
         grid-template-columns: 180px minmax(0, 1fr);
         gap: 36px;
       }
 
-      .avatar {
+      .avatar-frame {
         width: 150px;
         height: 150px;
         font-size: 2.5rem;
       }
 
-      .profile-name {
-        font-size: 1.4rem;
+      .mentor-card {
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 20px;
+        padding: 20px;
       }
+
+      .mentor-photo { width: 110px; }
+
+      .repo-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 640px) {
-      .site-header {
-        padding: 18px 22px;
-      }
+    @media (max-width: 680px) {
+      .site-header { padding: 18px 22px; }
 
       .layout {
         margin-top: 32px;
@@ -353,7 +416,7 @@
         border-bottom: 1px solid var(--line);
       }
 
-      .avatar {
+      .avatar-frame {
         width: 130px;
         height: 130px;
         margin-bottom: 18px;
@@ -366,27 +429,22 @@
         gap: 10px 20px;
       }
 
-      h1 {
-        font-size: 1.7rem;
-      }
+      h1 { font-size: 1.7rem; }
+      h2 { font-size: 1.35rem; }
 
-      h2 {
-        font-size: 1.35rem;
-      }
+      .project-featured,
+      .contact-box { padding: 20px; }
 
-      .contact-box {
-        padding: 18px;
-      }
+      .site-footer { padding: 20px 22px; }
+    }
 
-      .site-footer {
-        padding: 20px 22px;
-      }
+    @media (max-width: 420px) {
+      .mentor-card { grid-template-columns: 1fr; }
+      .mentor-figure { width: 110px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -400,6 +458,7 @@
 
       <nav class="site-nav" aria-label="主页导航">
         <a href="#about">关于我</a>
+        <a href="#team">导师与团队</a>
         <a href="#projects">项目经历</a>
         <a href="#education">教育经历</a>
         <a href="#contact">联系我</a>
@@ -409,16 +468,19 @@
 
   <main class="layout">
     <aside class="profile" aria-label="个人资料">
-      
-      <img
-        class="avatar"
-        src="./avatar.jpg"
-        alt="龚昱萱的个人照片"
-      >
+      <!-- 个人照片沿用仓库根目录中的 avatar.jpg -->
+      <div class="avatar-frame">
+        <span aria-hidden="true">YG</span>
+        <img
+          src="./avatar.jpg"
+          alt="龚昱萱的个人照片"
+          width="180"
+          height="180"
+          onerror="this.hidden=true"
+        >
+      </div>
 
-      <h2 class="profile-name" style="border: 0; padding: 0;">
-        龚昱萱
-      </h2>
+      <h2 class="profile-name">龚昱萱</h2>
       <p class="english-name">Yuxuan Gong</p>
 
       <p class="profile-info">
@@ -431,21 +493,26 @@
         硕士研究生 · 2026 级
       </p>
 
+      <p class="profile-info">
+        <a href="#team">黄雅婷老师课题组成员</a>
+      </p>
+
       <p class="profile-note">
         关注端侧智能体、大模型应用<br>
         与机器学习的交叉实践。
       </p>
 
       <nav class="profile-links" aria-label="个人联系方式">
-        <a
-          class="profile-email"
-          href="mailto:anderqi59@gmail.com"
-        >
+        <a class="profile-email" href="mailto:anderqi59@gmail.com">
           anderqi59@gmail.com
         </a>
 
         <a href="https://github.com/yuxuan-Gong-btbu">
           GitHub
+        </a>
+
+        <a href="https://github.com/yuxuan-Gong-btbu/shiguang-creator-agent">
+          拾光 · 项目源码
         </a>
       </nav>
     </aside>
@@ -459,18 +526,23 @@
             你好，我是<strong>龚昱萱（Yuxuan Gong）</strong>，
             目前是北京工商大学计算机与人工智能学院
             <strong>计算机科学与技术专业的硕士研究生</strong>，
+            已加入
+            <a href="#team">黄雅婷老师课题组</a>。
             本科毕业于成都理工大学测控技术与仪器专业。
           </p>
 
           <p>
             我的兴趣集中在<strong>端侧智能体、大模型应用与机器学习</strong>。
-            我正在开发基于 SwiftUI 的原生 Mac 应用“拾光”，
+            我正在开发原生 macOS 应用
+            <a href="https://github.com/yuxuan-Gong-btbu/shiguang-creator-agent">
+              “拾光 · 创作者 Agent”
+            </a>，
             探索通过工具调用、上下文管理与结构化输出，
             串联内容创作和数据复盘流程。
           </p>
 
           <p>
-            在科研方面，我正在探索
+            在科研方面，我正在导师指导下探索
             <strong>分子动力学模拟与机器学习的交叉应用</strong>，
             开展基于 PyTorch、MACE 与 ASE 的机器学习势微调
             及短时分子动力学流程验证。
@@ -480,10 +552,106 @@
         </div>
       </section>
 
+      <section id="team" aria-labelledby="team-title">
+        <h2 id="team-title">导师与团队 / Research group</h2>
+
+        <p>
+          我已加入北京工商大学计算机与人工智能学院
+          <strong>黄雅婷老师课题组</strong>，
+          在团队中开展学习与科研实践。
+        </p>
+
+        <div class="mentor-card">
+          <figure class="mentor-figure">
+            <a
+              class="mentor-photo"
+              href="https://caai.btbu.edu.cn/szdw/xbxx/jsjx1/77b96451abad4048846ef9a27a11c440.htm"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="查看黄雅婷老师的学院官网介绍"
+            >
+              <span aria-hidden="true">黄雅婷</span>
+              <img
+                src="https://caai.btbu.edu.cn/images/2024-12/a50ed55bc7e6486ab5e91dbfb62efdba.jpg"
+                alt="黄雅婷老师，照片来源于北京工商大学学院官网"
+                width="132"
+                height="198"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="this.hidden=true"
+              >
+            </a>
+            <figcaption>
+              <a
+                href="https://caai.btbu.edu.cn/szdw/xbxx/jsjx1/77b96451abad4048846ef9a27a11c440.htm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                照片来源：学院官网
+              </a>
+            </figcaption>
+          </figure>
+
+          <div>
+            <h3>
+              <a
+                href="https://caai.btbu.edu.cn/szdw/xbxx/jsjx1/77b96451abad4048846ef9a27a11c440.htm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                黄雅婷
+              </a>
+            </h3>
+
+            <p class="meta">
+              工学博士 · 副教授 · 硕士生导师<br>
+              北京工商大学计算机系
+            </p>
+
+            <p>
+              清华大学机械设计及理论博士、
+              测控技术与仪器学士；
+              美国德州农工大学访问学者。
+            </p>
+
+            <p><strong>研究方向</strong></p>
+            <ul>
+              <li>原子级制造的数字孪生</li>
+              <li>AI 驱动新材料设计与加工</li>
+              <li>口腔智能感知机制</li>
+              <li>多模态数据分析处理</li>
+            </ul>
+
+            <div class="mentor-links">
+              <a
+                href="https://caai.btbu.edu.cn/szdw/xbxx/jsjx1/77b96451abad4048846ef9a27a11c440.htm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                导师官方主页
+              </a>
+
+              <a href="mailto:huangyating@th.btbu.edu.cn">
+                导师学术邮箱
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-connection">
+          <p>
+            <strong>我的科研探索：</strong>
+            结合课题组研究背景，学习机器学习与分子动力学模拟方法，
+            推进机器学习势微调、能量与受力评估、
+            短时模拟流程验证等实践。
+          </p>
+        </div>
+      </section>
+
       <section id="interests" aria-labelledby="interests-title">
         <h2 id="interests-title">兴趣方向 / Interests</h2>
 
-        <ul class="interest-list">
+        <ul>
           <li>
             <strong>智能体与工具协作：</strong>
             关注上下文管理、工具调用、记忆检索与结构化输出，
@@ -507,58 +675,89 @@
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">项目经历 / Projects</h2>
 
-        <div class="project">
-          <h3>拾光 · 小红书创作者 Agent</h3>
+        <div class="project project-featured">
+          <h3>
+            <a href="https://github.com/yuxuan-Gong-btbu/shiguang-creator-agent">
+              拾光 · 创作者 Agent
+            </a>
+          </h3>
+
           <p class="meta">
-            2026.11—至今 · 产品设计与开发 · 当前版本 v2.1.1
+            2026.11—至今 · 产品设计与开发<br>
+            v2.1.1 公开版 · 公开仓库更新于 2026.12.07
           </p>
 
           <p>
-            针对个人创作者信息筛选耗时、创作流程分散的问题，
-            基于 SwiftUI 与云端大模型开发原生 Mac 应用，
-            串联活动发现、选题策划、内容创作与数据复盘。
+            面向小红书创作流程的原生 macOS 应用原型，
+            覆盖选题、资料整理、口播稿、拍摄、
+            剪辑规划、发布准备与作品复盘。
+            公开仓库提供脱敏源码、构建与测试脚本，
+            以及无需网络的 Python 离线核心演示。
           </p>
 
           <ul>
             <li>
-              组织从选题到复盘的 8 阶段创作流程，
-              支持 3 种内容形式，
-              分别管理口播稿、剪辑方案与发布文案。
+              <strong>八阶段创作流程：</strong>
+              按内容任务推进创作，
+              独立管理发布文案，
+              支持稿件生成、多轮修改及拍摄与剪辑规划。
             </li>
 
             <li>
-              从匹配度、参与成本与内容潜力三个维度筛选活动，
-              结合来源校验与去重，
-              每轮推荐最多 2 个候选，辅助选题决策。
+              <strong>显式 Agent 核心：</strong>
+              使用状态机组织工具调用，
+              记录工具轨迹，
+              结合结构校验、自评与重试机制推进任务。
             </li>
 
             <li>
-              通过状态机调度 6 个工具，
-              结合上下文管理、记忆检索、结构校验、
-              五维评分与自动改写，支持多轮创作协作。
+              <strong>本地截图识别与复盘：</strong>
+              支持多张作品数据或平台 AI 诊断截图的本机文字识别，
+              识别结果由用户核对后用于记录和复盘；
+              将资料、素材索引与复盘信息作为任务上下文。
             </li>
 
             <li>
-              支持多张截图的本地识别及
-              16 项指标的多时间点追踪，
-              将复盘经验回写，用于后续推荐与内容创作。
+              <strong>可迁移的公开项目：</strong>
+              整理 Swift 桌面应用、Python 离线核心、
+              测试与演示评估目录，
+              移除个人工作区、素材与参考账号链接。
             </li>
           </ul>
 
           <p class="tech">
-            技术与方法：SwiftUI · 大模型服务接入 ·
-            状态机 · JSON Schema · 记忆检索
+            技术与方法：Swift / SwiftUI · Python ·
+            状态机 · 工具调用 · 结构化输出 · 本地 OCR
+          </p>
+
+          <div class="project-links">
+            <a href="https://github.com/yuxuan-Gong-btbu/shiguang-creator-agent">
+              项目源码
+            </a>
+
+            <a href="https://github.com/yuxuan-Gong-btbu/shiguang-creator-agent#readme">
+              使用与构建说明
+            </a>
+
+            <a href="https://github.com/yuxuan-Gong-btbu/shiguang-creator-agent/blob/main/CHANGELOG.md">
+              版本记录
+            </a>
+          </div>
+
+          <p class="project-note">
+            当前为应用原型。云端模型能力依赖相应工具、账号权限与额度，
+            本地模型路由受设备和系统条件限制。
+            离线规则评估用于演示，不作为真实用户效果结论；
+            应用不自动发布作品。
           </p>
         </div>
 
         <div class="project">
           <h3>MACE 机器学习势微调与分子动力学流程验证</h3>
-          <p class="meta">
-            2026.10—至今 · 科研实践 · 进行中
-          </p>
+          <p class="meta">2026.10—至今 · 科研实践 · 进行中</p>
 
           <p>
-            基于 PyTorch、MACE 与 ASE，
+            在导师指导下，基于 PyTorch、MACE 与 ASE，
             围绕 Co–H–O–Si 体系开展机器学习势的初步实验，
             探索从数据整理、模型微调到短时分子动力学测试的流程。
           </p>
@@ -572,7 +771,7 @@
             <li>
               在 Apple MPS 环境下配置 FP32 预训练模型微调流程，
               完成小规模试运行、训练规模扩展与模型保存，
-              并在预留验证集、测试集上进行能量和受力评估。
+              并在预留验证集、测试集上进行能量与受力评估。
             </li>
 
             <li>
@@ -594,9 +793,7 @@
 
         <div class="project">
           <h3>多模态智能桌面伴侣机器人</h3>
-          <p class="meta">
-            2025.11—2026.04 · 系统设计与开发
-          </p>
+          <p class="meta">2025.11—2026.04 · 系统设计与开发</p>
 
           <p>
             基于 STM32 与 ESP32-S3 双 MCU 平台，
@@ -609,7 +806,6 @@
               完成离线语音引擎、远程指令、
               OLED 状态反馈及云端服务调用的交互协议开发。
             </li>
-
             <li>
               串联语音交互、设备状态与物理动作，
               支持多种人机交互模式和姿态联动。
@@ -624,9 +820,7 @@
 
         <div class="project">
           <h3>基于 CCD 与 STM32 的微孔参数无损测量</h3>
-          <p class="meta">
-            2024.09—2024.11 · 数据采集与处理
-          </p>
+          <p class="meta">2024.09—2024.11 · 数据采集与处理</p>
 
           <p>
             基于 STM32、TSL1401 线阵 CCD 与 ADC，
@@ -639,7 +833,6 @@
               实现 128 像素灰度采集、
               校正系数标定与串口上位机参数配置。
             </li>
-
             <li>
               针对通孔开展多组尺寸测量；
               针对盲孔采用双角度三角测量，
@@ -652,28 +845,38 @@
             串口通信 · 标定与误差分析
           </p>
         </div>
+      </section>
 
-        <div class="more-projects">
-          <p><strong>其他学习与项目记录</strong></p>
+      <section id="github" aria-labelledby="github-title">
+        <h2 id="github-title">更多公开项目 / GitHub</h2>
 
-          <ul>
-            <li>
-              <a
-                href="https://github.com/yuxuan-Gong-btbu/Information-Visualization-Projects"
-              >
+        <div class="repo-grid">
+          <div class="repo-card">
+            <h3>
+              <a href="https://github.com/yuxuan-Gong-btbu/Information-Visualization-Projects">
                 Information Visualization Projects
               </a>
-            </li>
+            </h3>
+            <p>信息可视化项目与学习记录。</p>
+            <p class="tech">HTML · 公开仓库</p>
+          </div>
 
-            <li>
-              <a
-                href="https://github.com/yuxuan-Gong-btbu/cloud-lab_01"
-              >
+          <div class="repo-card">
+            <h3>
+              <a href="https://github.com/yuxuan-Gong-btbu/cloud-lab_01">
                 Cloud Computing Lab
               </a>
-            </li>
-          </ul>
+            </h3>
+            <p>云计算课程实验项目。</p>
+            <p class="tech">HTML · 公开仓库</p>
+          </div>
         </div>
+
+        <p style="margin-top: 18px;">
+          <a href="https://github.com/yuxuan-Gong-btbu?tab=repositories">
+            查看全部公开仓库
+          </a>
+        </p>
       </section>
 
       <section id="education" aria-labelledby="education-title">
@@ -689,6 +892,10 @@
           </p>
 
           <p>
+            导师：
+            <a href="https://caai.btbu.edu.cn/szdw/xbxx/jsjx1/77b96451abad4048846ef9a27a11c440.htm">
+              黄雅婷副教授
+            </a>。
             探索分子动力学模拟与机器学习交叉方向；
             担任中国计算机学会北京工商大学学生会员研修营干事。
           </p>
@@ -707,7 +914,8 @@
 
           <p>
             学习 C 语言程序设计、数据结构、信号与系统、
-            数字信号处理、嵌入式系统、传感器与检测技术等课程。
+            数字信号处理、嵌入式系统、
+            传感器与检测技术等课程。
           </p>
         </div>
       </section>
@@ -719,7 +927,7 @@
           <li>
             <strong>编程与应用开发：</strong>
             使用 Python 进行数据处理与脚本开发，
-            具备 C 语言基础及 SwiftUI 原生 Mac 应用开发实践。
+            具备 C 语言基础及 SwiftUI 原生 macOS 应用开发实践。
           </li>
 
           <li>
@@ -732,7 +940,7 @@
           <li>
             <strong>智能体开发：</strong>
             具备大模型服务接入、上下文管理、
-            工具调用与 JSON Schema 结构化输出实践。
+            状态机、工具调用与 JSON Schema 结构化输出实践。
           </li>
 
           <li>
@@ -757,21 +965,17 @@
           <li>
             成都理工大学核技术与自动化工程学院优秀毕业生。
           </li>
-
           <li>
             连续 3 学年获得院级优秀学生称号，
             获得院级奖学金 3 次。
           </li>
-
           <li>
             2023 年成都理工大学机器车循迹大赛三等奖。
           </li>
-
           <li>
             2024 年全国大学生电子设计竞赛
             成都理工大学校赛三等奖。
           </li>
-
           <li>
             2024 年核技术与自动化工程学院创新大赛铜奖。
           </li>
@@ -808,7 +1012,10 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <p>© 2026 龚昱萱 · Yuxuan Gong</p>
-      <p><a href="#top">返回顶部</a></p>
+      <p>
+        更新于 <time datetime="2026-12-11">2026.12.11</time>
+        · <a href="#top">返回顶部</a>
+      </p>
     </div>
   </footer>
 </body>
